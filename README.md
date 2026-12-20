@@ -1,5 +1,8 @@
 # Silk Road Kitchen — mobile app
 
+**GitHub:** https://github.com/CSSurgeon/silk-road-kitchen
+
+
 Silk Road Kitchen is a busy family restaurant in Tashkent. On Friday and Saturday
 evenings every table is taken, and guests wait 40 minutes for plov that takes an
 hour to cook. The restaurant wants a mobile app.
