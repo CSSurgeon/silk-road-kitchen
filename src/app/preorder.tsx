@@ -25,7 +25,7 @@ export default function PreOrderScreen() {
             : 'Book a table, then add the dishes you want ready when you arrive.'}
         </Text>
         <View style={{ alignSelf: 'stretch' }}>
-          <BigButton title="Book a table" onPress={() => router.push('/book')} />
+          <BigButton title="Book a table" onPress={() => router.replace('/book')} />
         </View>
       </View>
     );

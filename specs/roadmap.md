@@ -38,9 +38,9 @@ and merged on its own.
 - [x] "Book without pre-order" option
 
 ## Phase 5 — My Bookings
-- [ ] My Bookings tab: upcoming bookings from AsyncStorage, newest first
-- [ ] Each booking shows status, date, time, guests, table and pre-order
-- [ ] Cancel a booking (status becomes cancelled, after a confirmation dialog)
-- [ ] Past and cancelled bookings in a separate section
+- [x] My Bookings tab: upcoming bookings from AsyncStorage, newest first
+- [x] Each booking shows status, date, time, guests, table and pre-order
+- [x] Cancel a booking (status becomes cancelled, after a confirmation dialog)
+- [x] Past and cancelled bookings in a separate section
 
 Later (not planned yet): online payment, reviews, loyalty points.
