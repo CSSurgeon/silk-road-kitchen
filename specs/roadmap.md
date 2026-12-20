@@ -15,15 +15,15 @@ and merged on its own.
 - [x] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] Mock data for tables, following the `Table` class (number, seats)
-- [ ] Book a table screen: date (next 7 days), time slots 11:00–22:00 every
+- [x] Mock data for tables, following the `Table` class (number, seats)
+- [x] Book a table screen: date (next 7 days), time slots 11:00–22:00 every
       30 minutes, number of guests 1–12
-- [ ] `findFreeTable(date, time, guests)` as in the sequence diagram: checks
+- [x] `findFreeTable(date, time, guests)` as in the sequence diagram: checks
       each table with enough seats using `isFree(date, time)`
-- [ ] Table found: show the time as available and a "Continue to pre-order"
+- [x] Table found: show the time as available and a "Continue to pre-order"
       button
-- [ ] No free table: show a message and suggest the nearest free time
-- [ ] Guest name and phone fields (asked once, then remembered)
+- [x] No free table: show a message and suggest the nearest free time
+- [x] Guest name and phone fields (asked once, then remembered)
 
 ## Phase 4 — Pre-order
 - [ ] Pre-order screen with the chosen date, time, guests and table
