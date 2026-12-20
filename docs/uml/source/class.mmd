@@ -1,0 +1,48 @@
+classDiagram
+direction LR
+class Customer {
+  +name: String
+  +phone: String
+  +makeBooking(date: Date, time: Time, guests: int) Booking
+}
+class Booking {
+  +id: String
+  +date: Date
+  +time: Time
+  +guests: int
+  +status: BookingStatus
+  +confirm() void
+  +cancel() void
+}
+class BookingStatus {
+  <<enumeration>>
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+}
+class Table {
+  +number: int
+  +seats: int
+  +isFree(date: Date, time: Time) bool
+}
+class PreOrder {
+  +addItem(item: MenuItem, quantity: int) void
+  +total() int
+  +cookingStartTime() Time
+}
+class OrderItem {
+  +quantity: int
+  +subtotal() int
+}
+class MenuItem {
+  +name: String
+  +category: String
+  +priceUzs: int
+  +prepMinutes: int
+}
+Customer "1" --> "0..*" Booking : makes
+Booking "0..*" --> "1" Table : reserves
+Booking "1" *-- "0..1" PreOrder : has
+PreOrder "1" *-- "1..*" OrderItem : consists of
+OrderItem "0..*" --> "1" MenuItem : refers to
+Booking ..> BookingStatus

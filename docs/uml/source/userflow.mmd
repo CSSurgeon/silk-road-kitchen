@@ -1,0 +1,16 @@
+flowchart TD
+H["Home"] -->|tap 'Book a table'| B["Book a table"]
+B -->|choose Fri 18 Dec, 19:00, 4 guests| D{"Free table at 19:00?"}
+D -->|no| S["Book a table: 'No free table' + suggested time"]
+S -->|tap suggested time| D
+D -->|yes, tap 'Continue to pre-order'| P["Pre-order (empty)"]
+P -->|tap 'Add dishes from the menu'| M["Menu"]
+M -->|tap 'Tashkent Plov'| DD["Dish details"]
+DD -->|qty 1, tap 'Add to pre-order'| M2["Menu"]
+M2 -->|tap '+' on Achichuk Salad twice, tap 'View'| P2["Pre-order: 1 Plov + 2 Salads, total in UZS"]
+P2 -->|tap 'Confirm booking'| C["Booking confirmed: SRK-2418"]
+C -->|tap 'View my bookings'| MB["My bookings"]
+classDef screen fill:#FFF7EC,stroke:#B84A14,stroke-width:2px,color:#2B1D14
+classDef dec fill:#E6EDF5,stroke:#1E3A5F,stroke-width:2px,color:#1E3A5F
+class H,B,S,P,M,M2,DD,P2,C,MB screen
+class D dec
