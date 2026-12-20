@@ -11,7 +11,7 @@ import { findFreeTable, timeToMinutes, toDate, weekdayShort } from '@/models';
 import { colors, sizes } from '@/theme';
 
 export default function BookScreen() {
-  const { bookings, customer, setCustomer, setDraft } = useBooking();
+  const { bookings, customer, setCustomer, setDraft, confirmBooking } = useBooking();
   const days = nextDays(7);
 
   const [date, setDate] = useState(days[0]);
@@ -51,6 +51,16 @@ export default function BookScreen() {
     setCustomer({ name: name.trim(), phone: phone.trim() });
     setDraft({ date, time, guests, table });
     router.push('/preorder');
+  }
+
+  function onBookWithoutPreOrder() {
+    if (!time || !table) return;
+    const who = { name: name.trim(), phone: phone.trim() };
+    setCustomer(who);
+    const booking = confirmBooking({ date, time, guests, table }, [], who);
+    setDraft(null);
+    router.dismissAll();
+    router.push({ pathname: '/confirmed', params: { id: booking.id } });
   }
 
   return (
@@ -169,6 +179,11 @@ export default function BookScreen() {
       <View style={{ marginTop: 8 }}>
         <BigButton title="Continue to pre-order" onPress={onContinue} disabled={!time || !table || !contactOk} />
       </View>
+      {time && table && contactOk && (
+        <Pressable accessibilityRole="button" onPress={onBookWithoutPreOrder} style={styles.plain}>
+          <Text style={styles.plainText}>Book without pre-order</Text>
+        </Pressable>
+      )}
       {!time && <Text style={styles.hint}>Choose a time to continue</Text>}
       {time && table && !contactOk && <Text style={styles.hint}>Enter your name and phone number</Text>}
     </ScrollView>
@@ -245,5 +260,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: colors.text,
   },
+  plain: { height: 52, alignItems: 'center', justifyContent: 'center' },
+  plainText: { fontSize: 16, fontWeight: '700', color: colors.muted, textDecorationLine: 'underline' },
   hint: { fontSize: sizes.small, color: colors.muted, textAlign: 'center' },
 });

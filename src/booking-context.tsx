@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
 import { findMenuItem } from '@/data/menu';
-import { Booking, Customer, OrderItem, Table } from '@/models';
+import { Booking, Customer, makeConfirmationNumber, OrderItem, Table } from '@/models';
 
 // What the guest has chosen on "Book a table" but not confirmed yet
 export type Draft = { date: string; time: string; guests: number; table: Table };
@@ -13,7 +13,7 @@ type BookingState = {
   customer: Customer;
   setCustomer: (customer: Customer) => void;
   bookings: Booking[];
-  addBooking: (booking: Booking) => void;
+  confirmBooking: (draft: Draft, items: OrderItem[], who?: Customer) => Booking;
   cancelBooking: (id: string) => void;
   // pre-order being built: menu item id -> quantity
   cart: Record<string, number>;
@@ -54,8 +54,22 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(CUSTOMER_KEY, JSON.stringify(next));
   }
 
-  function addBooking(booking: Booking) {
+  // Sequence diagram: BookingService creates the Booking and its PreOrder,
+  // confirms it, and returns the confirmation number
+  function confirmBooking(d: Draft, items: OrderItem[], who: Customer = customer): Booking {
+    const booking: Booking = {
+      id: makeConfirmationNumber(),
+      customer: who,
+      table: d.table,
+      date: d.date,
+      time: d.time,
+      guests: d.guests,
+      status: 'requested',
+      preOrder: items.length > 0 ? { items } : undefined,
+    };
+    booking.status = 'confirmed';
     saveBookings([booking, ...bookings]);
+    return booking;
   }
 
   function cancelBooking(id: string) {
@@ -94,7 +108,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         customer,
         setCustomer,
         bookings,
-        addBooking,
+        confirmBooking,
         cancelBooking,
         cart,
         setQuantity,
