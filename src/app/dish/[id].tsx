@@ -1,15 +1,20 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BigButton } from '@/components/big-button';
 import { DishImage } from '@/components/dish-image';
+import { Stepper } from '@/components/stepper';
+import { useBooking } from '@/booking-context';
 import { findMenuItem } from '@/data/menu';
 import { colors, formatUzs, sizes, titleFont } from '@/theme';
 
 export default function DishScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const item = findMenuItem(id);
+  const { addToCart } = useBooking();
+  const [quantity, setQuantity] = useState(1);
 
   if (!item) {
     return (
@@ -46,8 +51,21 @@ export default function DishScreen() {
 
         <Text style={styles.text}>{item.description}</Text>
 
-        <BigButton title="Book a table" onPress={() => router.push('/book')} />
       </ScrollView>
+
+      <View style={styles.bottom}>
+        <Stepper value={quantity} onChange={setQuantity} min={1} max={20} label="portions" />
+        <View style={{ flex: 1 }}>
+          <BigButton
+            title={'Add · ' + formatUzs(item.priceUzs * quantity)}
+            onPress={() => {
+              addToCart(item.id, quantity);
+              if (router.canGoBack()) router.back();
+              else router.replace('/menu');
+            }}
+          />
+        </View>
+      </View>
     </>
   );
 }
@@ -72,5 +90,15 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   chipText: { fontSize: sizes.small, fontWeight: '600', color: colors.text },
+  bottom: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    padding: 16,
+    paddingBottom: 28,
+    backgroundColor: colors.card,
+    borderTopWidth: 1,
+    borderColor: '#F1E6D6',
+  },
   text: { fontSize: sizes.body, lineHeight: 24, color: '#5A4637' },
 });

@@ -26,16 +26,16 @@ and merged on its own.
 - [x] Guest name and phone fields (asked once, then remembered)
 
 ## Phase 4 — Pre-order
-- [ ] Pre-order screen with the chosen date, time, guests and table
-- [ ] Add dishes from the Menu and Dish details screens, with quantities
+- [x] Pre-order screen with the chosen date, time, guests and table
+- [x] Add dishes from the Menu and Dish details screens, with quantities
       (+ / − buttons)
-- [ ] Total in UZS (`PreOrder.total()`) and kitchen start time
+- [x] Total in UZS (`PreOrder.total()`) and kitchen start time
       (`cookingStartTime()`)
-- [ ] Block pre-orders less than 2 hours before the booking
-- [ ] "Confirm booking": create the `Booking` and `PreOrder`, set status to
+- [x] Block pre-orders less than 2 hours before the booking
+- [x] "Confirm booking": create the `Booking` and `PreOrder`, set status to
       confirmed, save with AsyncStorage
-- [ ] Booking confirmed screen with the confirmation number
-- [ ] "Book without pre-order" option
+- [x] Booking confirmed screen with the confirmation number
+- [x] "Book without pre-order" option
 
 ## Phase 5 — My Bookings
 - [ ] My Bookings tab: upcoming bookings from AsyncStorage, newest first

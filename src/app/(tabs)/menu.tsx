@@ -4,7 +4,9 @@ import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DishImage } from '@/components/dish-image';
+import { useBooking } from '@/booking-context';
 import { CATEGORIES, MENU } from '@/data/menu';
+import { total } from '@/models';
 import { colors, formatUzs, sizes, titleFont } from '@/theme';
 
 const sections = CATEGORIES.map((category) => ({
@@ -13,6 +15,9 @@ const sections = CATEGORIES.map((category) => ({
 }));
 
 export default function MenuScreen() {
+  const { cart, addToCart, cartItems } = useBooking();
+  const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <SectionList
@@ -42,10 +47,36 @@ export default function MenuScreen() {
               </View>
               <Text style={styles.price}>{formatUzs(item.priceUzs)}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={22} color={colors.muted} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={'Add ' + item.name + ' to pre-order'}
+              onPress={() => addToCart(item.id)}
+              style={styles.add}>
+              {cart[item.id] ? (
+                <Text style={styles.addCount}>{cart[item.id]}</Text>
+              ) : (
+                <Ionicons name="add" size={26} color="#FFFFFF" />
+              )}
+            </Pressable>
           </Pressable>
         )}
       />
+
+      {count > 0 && (
+        <Pressable accessibilityRole="button" onPress={() => router.push('/preorder')} style={styles.bar}>
+          <View style={styles.barCount}>
+            <Text style={styles.barCountText}>{count}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.barLabel}>Your pre-order</Text>
+            <Text style={styles.barTotal}>{formatUzs(total({ items: cartItems }))}</Text>
+          </View>
+          <View style={styles.barButton}>
+            <Text style={styles.barButtonText}>View</Text>
+            <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
+          </View>
+        </Pressable>
+      )}
     </SafeAreaView>
   );
 }
@@ -70,5 +101,49 @@ const styles = StyleSheet.create({
   uz: { fontSize: 13, color: colors.muted, fontStyle: 'italic' },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
   metaText: { fontSize: 13, color: colors.muted },
+  add: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addCount: { color: '#FFFFFF', fontSize: 18, fontWeight: '800' },
+  bar: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 16,
+    height: 68,
+    borderRadius: 20,
+    backgroundColor: colors.dark,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingLeft: 16,
+    paddingRight: 10,
+  },
+  barCount: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  barCountText: { fontSize: 16, fontWeight: '800', color: colors.text },
+  barLabel: { fontSize: 13, color: '#D6E0EC' },
+  barTotal: { fontSize: 17, fontWeight: '800', color: '#FFFFFF' },
+  barButton: {
+    height: 48,
+    paddingHorizontal: 16,
+    borderRadius: 14,
+    backgroundColor: colors.accent,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  barButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   price: { fontSize: 17, fontWeight: '800', color: colors.accent, marginTop: 4 },
 });
