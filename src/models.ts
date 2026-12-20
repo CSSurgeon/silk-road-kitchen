@@ -1,4 +1,4 @@
-// Types and rules follow the class diagram in docs/uml/class-diagram.png
+// Types and rules follow the class diagram in docs/uml/class-diagram.jpg
 // and the sequence diagram in docs/uml/sequence-diagram.png.
 
 export type MenuItem = {
