@@ -14,3 +14,28 @@ hour to cook. The restaurant wants a mobile app.
   few steps, clear prices in UZS. It must work on both Android and iPhone.
 - **Guests** told us: "I want to see the menu with photos and prices, pick a time,
   and know for sure that my table is booked."
+
+## Run the app
+
+```bash
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go (Android) or the Camera app (iPhone), or press `w` to open it in a browser.
+
+## What is built
+
+| Screen | What the guest does |
+|---|---|
+| Home | "Book a table" or "View menu" |
+| Menu | Dishes by category with price in UZS; "+" adds to the pre-order |
+| Dish details | Description, cooking time, quantity, "Add" |
+| Book a table | Date, time, guests; checks for a free table, suggests another time if none |
+| Pre-order | Dishes and quantities, total in UZS, when the kitchen starts |
+| Booking confirmed | Confirmation number, details and total |
+| My Bookings | Upcoming and past bookings, cancel a booking |
+
+Specs are in `specs/`, design in `docs/`, screenshots in `docs/screenshots/`.
+
+![All screens](docs/screenshots/all-screens.png)
