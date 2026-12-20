@@ -1,11 +1,11 @@
-Put photos of your design here:
+# Design
 
-- docs/wireframes/  — one photo per screen, and one photo of the user flow
-- docs/uml/class-diagram.png
-- docs/uml/sequence-diagram.png
+Hand-drawn (photo): `hand-drawn-design.jpg`
+- 1 — Wireframes of all 7 screens: `wireframes/wireframes-and-user-flow.jpg`
+- 2 — User flow: book a table for 4, Friday 19:00, 1 plov + 2 salads
+- 3 — UML class diagram: `uml/class-diagram.jpg`
 
-Already here:
-- docs/wireframes/user-flow.png — book a table for 4, Friday 19:00, 1 plov + 2 salads
-- docs/uml/class-diagram.png, docs/uml/sequence-diagram.png
-- docs/uml/source/*.mmd — Mermaid sources of the three diagrams
-- Screen design: https://claude.ai/artifact/YKL34f4bMb68qWyvUiZHkP
+UML sequence diagram: `uml/sequence-diagram.png`
+
+Mermaid sources of the diagrams: `uml/source/`
+Screenshots of the working app: `screenshots/`

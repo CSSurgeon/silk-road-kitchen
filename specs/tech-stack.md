@@ -19,7 +19,7 @@
 - Prices are shown as `65 000 UZS` (space between thousands)
 
 ## Data model
-The data model follows the class diagram in `docs/uml/class-diagram.png`.
+The data model follows the class diagram in `docs/uml/class-diagram.jpg`.
 
 ```ts
 type BookingStatus = 'requested' | 'confirmed' | 'cancelled';
