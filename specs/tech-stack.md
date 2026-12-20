@@ -7,6 +7,7 @@
 | Navigation | Expo Router (file-based, tabs) | Comes with the default Expo template |
 | Data | Mock data in TypeScript files (`data/menu.ts`, `data/tables.ts`), no server yet | Enough to build and test every screen; a server can replace it later |
 | Saving bookings | AsyncStorage on the phone (`@react-native-async-storage/async-storage`) | Bookings stay after the app is closed; simple key-value storage, no server |
+| Icons | `@expo/vector-icons` (Ionicons) | Clear icons in the tab bar and on buttons; ships with Expo |
 | State | React state + one React Context for the current pre-order | No extra state library needed for an app this size |
 | Styling | React Native `StyleSheet` | Brand colours below; body text at least 16 pt, buttons at least 56 px high with 18 pt text, for Aziza's parents |
 
