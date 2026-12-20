@@ -1,11 +1,12 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import { BookingProvider } from '@/booking-context';
 import { colors } from '@/theme';
 
 export default function RootLayout() {
   return (
-    <>
+    <BookingProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -15,8 +16,10 @@ export default function RootLayout() {
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
         }}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Home' }} />
+        <Stack.Screen name="book" options={{ title: 'Book a table' }} />
+        <Stack.Screen name="preorder" options={{ title: 'Pre-order' }} />
       </Stack>
-    </>
+    </BookingProvider>
   );
 }
